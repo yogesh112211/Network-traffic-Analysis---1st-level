@@ -1,0 +1,2 @@
+matplotlib>=3.7
+scapy>=2.5
