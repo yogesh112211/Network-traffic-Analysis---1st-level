@@ -1,79 +1,51 @@
-# Mini Project Report
+# Network Traffic Analyzer
 
-## Network Traffic Analyzer
+## Overview
 
-**Student Name:** ____________________  
-**Roll Number:** ____________________  
-**Course:** BCA  
-**Subject:** ____________________
+This is a small Python project for looking at basic network traffic information. It reads packet details from a CSV file and calculates a few statistics. There is also an optional live capture mode using Scapy.
 
-## 1. Introduction
+## Main features
 
-Network traffic is the data that moves between computers and other devices. This project is a basic program made in Python to read packet information and show a few details about the traffic.
+- Count packets by protocol (TCP, UDP, ICMP and other).
+- Calculate packet count, total size and average size.
+- Find common source and destination IP addresses.
+- Find the most common destination port.
+- Save a text report and a protocol chart.
+- Capture basic IPv4 packet metadata when Scapy is installed.
 
-## 2. Objectives
-
-- To understand basic network packets and protocols.
-- To read traffic information from a CSV file.
-- To count packets based on protocol.
-- To find commonly used source and destination IP addresses.
-- To create a simple report and graph.
-
-## 3. Software Used
+## Tools used
 
 - Python
-- CSV module
-- Matplotlib for the graph
-- Scapy for optional live packet capture
-- Visual Studio Code or another Python editor
+- CSV module from Python
+- Matplotlib for the chart
+- Scapy for optional packet capture
 
-## 4. Working
+## How it works
 
-When the program starts, it shows a menu. The first option reads the sample CSV file. The second option allows another CSV file to be used. The third option can capture basic packet information from a live network if Scapy and the required permissions are available.
+The program displays a simple menu. It can load the sample CSV, read a different CSV file, or start a live capture. The analysis function counts protocols and IP addresses and calculates the total and average packet size.
 
-After reading the data, the program counts the protocols and IP addresses. It also calculates the total number of packets, total size and average packet size. The result is printed on the screen and saved as a text file. A bar graph is also saved when Matplotlib is installed.
+The sample CSV contains fictional records for testing. When this sample is analyzed, it has 24 records: 12 TCP, 7 UDP and 5 ICMP packets, with a total size of 14,374 bytes.
 
-## 5. Sample Data
+## Running it
 
-The file `data/sample_traffic.csv` contains example records. These records are fictional and are only used to demonstrate the program.
+Install the packages:
 
-## 6. Result
+```bash
+pip install -r requirements.txt
+```
 
-When the sample file is analyzed, the program finds 24 packet records: 12 TCP, 7 UDP and 5 ICMP. The total packet size in the sample is 14,374 bytes. The program saves the report in the `reports` folder.
+Start the program:
 
-## 7. Conclusion
+```bash
+python main.py
+```
 
-This mini project shows how Python can be used for a basic analysis of network traffic information. It gives practice with CSV files, functions, loops, dictionaries and simple graphs. It is a beginner project and not a full network monitoring tool.
+Choose option 1 to try the included data first. The program creates a `reports` folder and saves its output there.
 
-## 8. Future Improvements
+## Limitations and possible improvements
 
-- Add IPv6 packet support.
-- Add a filter for selected IP addresses.
-- Show traffic over time.
-- Add more protocol details.
+The live capture mode currently handles IPv4 packets only. The project shows basic traffic statistics and does not detect every type of network attack. It could be extended with IPv6 support, filtering, and traffic-over-time graphs.
 
-## 9. Viva Questions
+## Small note
 
-**1. What is network traffic?**  
-It is the data sent and received by devices on a network.
-
-**2. What is a packet?**  
-A packet is a small unit of data sent over a network.
-
-**3. What is TCP?**  
-TCP is a transport protocol that provides reliable and ordered data delivery.
-
-**4. What is UDP?**  
-UDP is a transport protocol that sends data without the same delivery and ordering guarantees as TCP.
-
-**5. What is an IP address?**  
-An IP address is used to identify a device or network interface for communication.
-
-**6. Why is CSV used?**  
-CSV stores data in rows and columns and is easy to read using Python.
-
-**7. What is Scapy used for in this project?**  
-Scapy is used for optional live packet capture.
-
-**8. Does this project detect all cyberattacks?**  
-No. It only displays basic traffic statistics.
+This project is intended as a practical learning and portfolio exercise. It records packet metadata only and should be used only on networks where monitoring is permitted.
